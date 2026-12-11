@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.2](https://github.com/zetlen/outmute/compare/v3.4.1...v3.4.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* print negative amounts as -$1,200.00 ([#46](https://github.com/zetlen/outmute/issues/46)) ([90c0271](https://github.com/zetlen/outmute/commit/90c0271a0c9054cf3e7776aad09ab5a4e5a7b2b5))
+
 ## [3.4.1](https://github.com/zetlen/outmute/compare/v3.4.0...v3.4.1) (2026-11-03)
 
 
