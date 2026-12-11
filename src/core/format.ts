@@ -37,9 +37,11 @@ export function addDays(iso: string, days: number): string {
   return toISO(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
 }
 
+/** The minus sign goes before the symbol: -$1,200.00, not $-1,200.00. */
 export function money(symbol: string, amount: number): string {
   const sep = symbol.length > 1 ? " " : "";
-  return `${symbol}${sep}${amount.toLocaleString("en-US", {
+  const sign = Math.round(amount * 100) < 0 ? "-" : "";
+  return `${sign}${symbol}${sep}${Math.abs(amount).toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;

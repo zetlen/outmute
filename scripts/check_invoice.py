@@ -24,9 +24,9 @@ with open(csv_path, newline="") as f:
 txt = subprocess.run(["pdftotext", "-layout", pdf_path, "-"], check=True, capture_output=True, text=True).stdout
 line_re = re.compile(r"^\s*(.+?)\s{2,}([\d.]+)\s+\$([\d,.]+)\s+\$([\d,.]+)\s*$", re.M)
 items = {d: (D(h), D(r), D(a.replace(",", ""))) for d, h, r, a in line_re.findall(txt)}
-# fee lines: description + amount only, no hours/rate (anything in the Fees section)
-fee_re = re.compile(r"^\s*(?!Subtotal|Total Due)(\S.*?)\s{2,}\$([\d,.]+)\s*$", re.M)
-fees = {d: D(a.replace(",", "")) for d, a in fee_re.findall(txt) if d not in items and not re.search(r"\d+\.\d+\s+\$", d)}
+# fee lines: description + amount only, no hours/rate (anything in the Fees section); a credit prints as -$1,200.00
+fee_re = re.compile(r"^\s*(?!Subtotal|Total Due)(\S.*?)\s{2,}(-?)\$([\d,.]+)\s*$", re.M)
+fees = {d: D(f"{sign}{a.replace(',', '')}") for d, sign, a in fee_re.findall(txt) if d not in items and not re.search(r"\d+\.\d+\s+\$", d)}
 # normalise "Project (Client)" labels down to the CSV project name
 norm = lambda d: re.sub(r" \([^()]*\)$", "", d)
 items = {norm(d): v for d, v in items.items()}

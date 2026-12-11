@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { addDays, fmtDay, parseNumber, symbolForCurrency } from "./format";
+import { addDays, fmtDay, money, parseNumber, symbolForCurrency } from "./format";
 
 describe("fmtDay", () => {
   test("formats an ISO date as a short display date", () => {
@@ -57,5 +57,19 @@ describe("symbolForCurrency", () => {
 
   test("returns undefined for undefined input", () => {
     expect(symbolForCurrency(undefined)).toBeUndefined();
+  });
+});
+
+describe("money", () => {
+  test("puts the minus sign of a credit before the currency symbol", () => {
+    expect(money("$", -1200)).toBe("-$1,200.00");
+  });
+
+  test("puts the minus sign before a multi-letter currency code", () => {
+    expect(money("CHF", -5.5)).toBe("-CHF 5.50");
+  });
+
+  test("shows an amount that rounds to zero cents without a sign", () => {
+    expect(money("$", -0.001)).toBe("$0.00");
   });
 });
